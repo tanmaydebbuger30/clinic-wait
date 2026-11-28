@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<p class="msg warn">{% if expired %}{{ t('hold_gone') }}{% else %}{{ t('slot_taken') }}{% endif %}</p>
+{% if slots %}
+<h1>{{ t('open_times') }}</h1>
+{% for s in slots %}
+<form method="post" action="{{ url_for('hold', slot_id=s.id) }}">{% if resched %}<input type="hidden" name="resched" value="{{ resched }}">{% endif %}<button class="btn">{{ when(day.isoformat(), s.start_time) }}</button></form>
+{% endfor %}
+{% else %}<p>{{ t('no_slots') }}</p><a class="btn primary" href="{{ url_for('book', resched=resched) }}">{{ t('choose_day') }}</a>{% endif %}
+{% endblock %}

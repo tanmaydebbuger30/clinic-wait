@@ -1,0 +1,8 @@
+{% extends "rep_base.html" %}
+{% block body %}
+<div class="login box">
+<h1>Desk rep login</h1>
+{% if error %}<p class="warn">{{ error }}</p>{% endif %}
+<form method="post"><label>Rep ID<input name="rep_id" autocomplete="username"></label><label>Password<input name="password" type="password" autocomplete="current-password"></label><button class="btn" style="width:100%">Log in</button></form>
+</div>
+{% endblock %}

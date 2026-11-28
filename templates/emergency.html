@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('emergency') }}</h1>
+{% if closed %}
+<p class="msg warn">{{ t('emergency_closed') }}</p>
+<div class="card"><p>{{ t('er_contact', name=er_name) }}</p><a class="btn urgent" href="tel:{{ er_phone }}">{{ t('call_er', phone=er_phone) }}</a><a class="btn urgent" href="tel:911">{{ t('call_911') }}</a></div>
+{% else %}
+<p class="muted">{{ t('emergency_fee', fee=fee) }}</p>
+{% if error %}<p class="msg warn">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('emergency') }}">
+<label>{{ t('name') }}<input name="name" autocomplete="name"></label>
+<label>{{ t('phone') }}<input name="phone" type="tel" autocomplete="tel"></label>
+<button class="btn primary center">{{ t('confirm') }}</button>
+</form>
+{% endif %}
+{% endblock %}

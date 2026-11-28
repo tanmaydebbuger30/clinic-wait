@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+<p class="big">{{ when(slot.date, slot.start_time) }}</p>
+{% if slot.hold_expires_at %}<p class="muted">{{ t('held_until', time=slot.hold_expires_at[11:16]) }}</p>{% endif %}
+</div>
+{% if error %}<p class="msg warn">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('confirm', slot_id=slot.id) }}">
+<input type="hidden" name="h" value="{{ h }}">
+{% if resched %}<input type="hidden" name="resched" value="{{ resched }}">
+{% else %}
+<label>{{ t('name') }}<input name="name" autocomplete="name"></label>
+<label>{{ t('phone') }}<input name="phone" type="tel" autocomplete="tel"></label>
+{% endif %}
+<button class="btn primary center">{{ t('confirm') }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+flask>=3.0
+holidays>=0.50
+# Optional: only needed to send real texts (costs money)
+twilio>=9.0
+# For running the tests
+pytest>=8.0
+python-dotenv>=1.0

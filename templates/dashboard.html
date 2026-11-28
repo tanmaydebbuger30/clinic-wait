@@ -1,0 +1,35 @@
+{% extends "rep_base.html" %}
+{% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
+{% block body %}
+<div class="bar"><b>Front desk: {{ rep_id }}</b><form method="post" action="{{ url_for('rep_logout') }}"><button>Log out</button></form></div>
+<main>
+{% if closed %}<p class="warn">Clinic closed today ({{ closed }}).</p>{% endif %}
+{% if closed == 'unplanned' %}<form method="post" action="{{ url_for('rep_reopen') }}" class="box"><p style="margin:0 0 10px">Reopening lets patients book and see the wait again. Bookings cancelled by the closure stay cancelled, because those patients were already texted.</p><button class="btn">Reopen clinic</button></form>{% endif %}
+<div class="grid">
+<div>
+  <div class="box now">
+    <div>Current patient:</div>
+    {% if current %}<p class="who">{{ current.name }}</p><p class="sub">{% if current.start_time %}{{ current.type|capitalize }}, slot {{ current.start_time }}{% else %}Emergency, no slot{% endif %}</p>
+    {% else %}<p class="who">None</p><p class="sub">Nobody is being seen right now.</p>{% endif %}
+    <form method="post" action="{{ url_for('rep_done') }}"><button class="done">{% if current %}Patient done{% else %}Start next patient{% endif %}</button></form>
+    <p class="wait">Patients see: <strong>{% if est.state in ('busy','stale','no_data') and est.high %}{{ est.low }}–{{ est.high }} min{% elif est.state == 'closed' %}closed{% else %}slot open{% endif %}</strong>{% if est.state == 'stale' %} (still busy){% endif %}</p>
+  </div>
+  <div class="box"><h2>Next patients</h2>
+  {% if queue %}
+  <table><tr><th>#</th><th>Time</th><th>Name</th><th>Type</th></tr>
+  {% for b in queue %}<tr><td>{{ loop.index }}</td><td>{{ b.start_time or '—' }}</td><td>{{ b.name }}</td><td><span class="pill{% if b.type == 'emergency' %} em{% endif %}">{{ b.type }}</span></td></tr>{% endfor %}
+  </table>
+  {% else %}<p class="open">Nobody waiting.</p>{% endif %}
+  </div>
+</div>
+<div>
+  <div class="box{% if emergencies %} alert{% endif %}"><b>Incoming emergencies:</b> {{ emergencies|length }}
+  {% for b in emergencies %}<div>{{ b.name }}, booked {{ b.created_at[11:16] }}</div>{% endfor %}</div>
+  <div class="box"><b>Emergency fees to collect:</b>
+  {% for b in fees %}<form method="post" action="{{ url_for('rep_fee', booking_id=b.id) }}" style="margin:8px 0">{{ b.name }} <button class="small">Mark collected</button></form>{% else %} none{% endfor %}</div>
+  <div class="box"><b>Next shift lead:</b> {{ lead.name or 'not assigned' }}<div class="open">{{ lead.period|capitalize }}, {{ lead.date }}</div></div>
+  <div class="box links"><a href="{{ url_for('rep_calendar') }}">Calendar: view bookings for any day</a><br><br>{% if closed != 'unplanned' %}<a href="{{ url_for('rep_close') }}" style="color:#b3372f">Close clinic now…</a>{% endif %}</div>
+</div>
+</div>
+</main>
+{% endblock %}

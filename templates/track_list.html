@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('your_appointments') }}</h1>
+{% for b in bookings %}
+<a class="btn" href="{{ url_for('appointment', token=b.token) }}">{{ when(b.date, b.start_time) }}</a>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set ic_cal %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>{% endset %}
+{% set ic_sos %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>{% endset %}
+{% set ic_find %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>{% endset %}
+{% block body %}
+{% if est.state == 'closed' %}
+<div class="board closed">
+  <p class="label"><span class="dot grey"></span>{{ t('current_wait') }}</p>
+  <p class="state">{{ t('closed_' ~ est.reason) }}</p>
+  {% if est.reason == 'after_hours' %}<p class="info">{{ t('opens_next', date=fmt_date(est.next_day), time=est.next_time) }}</p>{% endif %}
+  {% if est.reason == 'unplanned' %}<p class="info">{{ t('er_contact', name=er_name) }} <a href="tel:{{ er_phone }}">{{ t('call_er', phone=er_phone) }}</a></p>{% endif %}
+</div>
+{% if est.reason == 'unplanned' %}<a class="btn primary" href="{{ url_for('track') }}"><span class="ic">{{ ic_cal }}</span><span class="tx">{{ t('reschedule') }}</span></a>{% endif %}
+<a class="btn{% if est.reason != 'unplanned' %} primary{% endif %}" href="{{ url_for('book') }}"><span class="ic">{{ ic_cal }}</span><span class="tx">{{ t('book_regular') }}</span></a>
+{% else %}
+<div class="board">
+  <p class="label"><span class="dot{% if est.state == 'stale' %} amber{% elif est.state == 'no_data' %} grey{% endif %}"></span>{{ t('current_wait') }}</p>
+  {% if est.state == 'open' or (est.state == 'no_data' and est.waiting == 0) %}
+    <p class="state">{{ t('slot_open') }}</p>
+  {% else %}
+    <p class="num">{{ t('range', low=est.low, high=est.high) }}</p>
+    {% if est.state == 'stale' %}<p class="note">{{ t('still_busy') }}</p>{% endif %}
+  {% endif %}
+  {% if est.state == 'no_data' %}<p class="meta">{{ t('no_data') }}</p>
+  {% elif est.minutes_ago is defined %}<p class="meta">{{ t('last_updated', m=est.minutes_ago) }}</p>{% endif %}
+</div>
+<a class="btn primary" href="{{ url_for('book') }}"><span class="ic">{{ ic_cal }}</span><span class="tx">{{ t('book_regular') }}</span></a>
+<a class="btn urgent" href="{{ url_for('emergency') }}"><span class="ic">{{ ic_sos }}</span><span class="tx">{{ t('emergency') }}</span></a>
+{% endif %}
+<a class="btn" href="{{ url_for('track') }}"><span class="ic">{{ ic_find }}</span><span class="tx">{{ t('track') }}</span></a>
+{% endblock %}

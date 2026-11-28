@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+{% if msg %}<p class="msg ok">{{ t(msg) }}</p>{% endif %}
+{% if note == 'retaken' %}<p class="muted">{{ t('hold_retaken') }}</p>{% endif %}
+<div class="card">
+<p class="muted">{{ t('appointment') }}</p>
+<p class="big">{{ when(b.date, b.start_time) }}</p>
+<p class="tags"><span{% if b.type == 'emergency' %} class="em"{% endif %}>{{ t('type_' ~ b.type) }}</span><span>{{ t('status_' ~ b.status) }}</span></p>
+{% if b.type == 'emergency' %}<p class="muted">{{ t('emergency_fee', fee=fee) }}</p>{% endif %}
+<p class="muted">{{ t('save_link') }}<br><a class="link" href="{{ url_for('appointment', token=b.token) }}">{{ url_for('appointment', token=b.token, _external=True) }}</a></p>
+</div>
+{% if b.status == 'booked' %}
+  {% if b.type == 'regular' %}<a class="btn" href="{{ url_for('book', resched=b.token) }}">{{ t('reschedule') }}</a>{% endif %}
+  <form method="post" action="{{ url_for('cancel', token=b.token) }}"><button class="btn urgent">{{ t('cancel') }}</button></form>
+{% elif b.status == 'closed' %}
+  <a class="btn primary" href="{{ url_for('book') }}">{{ t('reschedule') }}</a>
+{% endif %}
+<a class="btn" href="{{ url_for('home') }}">{{ t('current_wait') }}</a>
+{% endblock %}

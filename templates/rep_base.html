@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% block head %}{% endblock %}
+<title>Clinic desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:#1e2b3a;font:16px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:#2d7d8c}
+.bar{background:#2d7d8c;color:#ffffff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.bar b{font-size:17px}
+.bar form{margin:0}
+.bar button{background:none;border:1px solid #d5ecef;color:#ffffff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:20px}
+h1{font-size:24px;letter-spacing:-.015em;margin:0 0 14px}
+h2{font-size:18px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 6px 20px rgba(30,60,90,.07)}
+.now{background:#2d7d8c;color:#fff;box-shadow:0 8px 24px rgba(45,125,140,.3)}
+.now .who{font-size:26px;font-weight:800;margin:4px 0 2px}
+.now .sub{color:#d5ecef;margin:0 0 14px}
+.done{width:100%;padding:18px;border:0;border-radius:16px;background:#ffffff;color:#1f5f6b;font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+.wait{margin:14px 0 0;color:#d5ecef}
+.wait strong{color:#fff;font-size:22px}
+.alert{background:#fbe3e1;color:#7a1712}
+.warn{background:#fbe3e1;color:#7a1712;padding:10px 14px;border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;color:#6b7a89;font-weight:600;padding:6px 8px;border-bottom:2px solid #f2f6fa}
+td{padding:9px 8px;border-bottom:1px solid #f2f6fa;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:#f2f6fa}
+.pill.em{background:#fbe3e1;color:#7a1712}
+.open{color:#9aa7b4}
+.btn{padding:12px 18px;font:inherit;font-weight:700;border-radius:10px;border:2px solid #2d7d8c;background:#2d7d8c;color:#fff;cursor:pointer}
+.btn.danger{background:#b3372f;border-color:#b3372f}
+.small{padding:5px 10px;border-radius:8px;border:1px solid #2d7d8c;background:#fff;color:#2d7d8c;font:inherit;font-size:14px;cursor:pointer}
+.links a{margin-right:16px;font-weight:600}
+.days a{display:inline-block;padding:3px 10px;margin:0 4px 6px 0;border-radius:999px;border:1px solid #dfe7ef;text-decoration:none;font-size:14px}
+.days a.on{background:#2d7d8c;border-color:#2d7d8c;color:#fff}
+input{font:inherit;padding:8px 10px;border:2px solid #dfe7ef;border-radius:8px}
+label{display:block;font-weight:700;margin:0 0 12px}
+label input{display:block;width:100%;margin-top:5px}
+.login{max-width:360px;margin:60px auto}
+button:focus,a:focus,input:focus{outline:3px solid #8fd3c9;outline-offset:2px}
+</style>
+</head><body>{% block body %}{% endblock %}</body></html>

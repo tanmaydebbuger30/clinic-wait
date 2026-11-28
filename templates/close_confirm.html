@@ -1,0 +1,9 @@
+{% extends "rep_base.html" %}
+{% block body %}
+<main><div class="box" style="max-width:560px">
+<h1>Close the clinic for the rest of today?</h1>
+<p class="warn">All remaining bookings today will be cancelled and patients will get a text with a reschedule link.</p>
+<form method="post"><input type="hidden" name="confirm" value="yes"><button class="btn danger">Yes, close for today</button></form>
+<p><a href="{{ url_for('dashboard') }}">No, go back</a></p>
+</div></main>
+{% endblock %}

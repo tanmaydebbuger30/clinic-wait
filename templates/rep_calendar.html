@@ -1,0 +1,32 @@
+{% extends "rep_base.html" %}
+{% block body %}
+<div class="bar"><b>Bookings calendar</b><a href="{{ url_for('dashboard') }}" style="color:#eaf4f1">Back to dashboard</a></div>
+<main>
+<h1>{{ day.strftime('%A %d %b %Y') }}</h1>
+<form method="get" action="{{ url_for('rep_calendar') }}" style="margin:0 0 12px">
+  <input type="date" name="date" value="{{ day.isoformat() }}"> <button class="small">Go</button>
+  &nbsp; <a href="{{ url_for('rep_calendar', date=prev.isoformat()) }}">Previous day</a> |
+  <a href="{{ url_for('rep_calendar', date=next.isoformat()) }}">Next day</a>
+</form>
+<p class="days">{% for d in week %}<a href="{{ url_for('rep_calendar', date=d.isoformat()) }}"{% if d == day %} class="on"{% endif %}>{{ d.strftime('%a %d') }}</a>{% endfor %}</p>
+{% if closed in ('sunday', 'holiday') %}
+<p class="warn">Clinic closed ({{ closed }}).</p>
+{% else %}
+{% if closed %}<p class="warn">Clinic closed ({{ closed }}). Bookings below were cancelled.</p>{% endif %}
+<div class="box">
+<table>
+<tr><th>Time</th><th>Shift</th><th>Patient</th><th>Phone</th><th>Type</th><th>Status</th></tr>
+{% for r in rows %}
+<tr><td>{{ r.start_time }}</td><td>{{ r.period }}</td>
+{% if r.name %}<td>{{ r.name }}</td><td><a href="tel:{{ r.phone }}">{{ r.phone }}</a></td><td><span class="pill">{{ r.type }}</span></td><td>{{ r.status }}</td>
+{% else %}<td colspan="4" class="open">{% if r.slot_status == 'held' %}being booked (held){% else %}open{% endif %}</td>{% endif %}</tr>
+{% endfor %}
+</table>
+<p><b>Booked:</b> {{ rows|selectattr('name')|list|length }} of {{ rows|length }} slots</p>
+</div>
+<div class="box"><h2>Emergencies</h2>
+{% for e in emergencies %}<div>{{ e.name }}, <a href="tel:{{ e.phone }}">{{ e.phone }}</a>, {{ e.status }} (registered {{ e.created_at[11:16] }})</div>{% else %}<p class="open">None</p>{% endfor %}
+</div>
+{% endif %}
+</main>
+{% endblock %}
