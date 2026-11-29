@@ -48,6 +48,8 @@ Clinic hours, slots and wait rules are at the top of `logic.py`.
 | Book | 3 (default day) |
 | Cancel | 3 from home, 1 from the text link |
 | Reschedule | 3 from the text link, **5 from home** (fails test 4's "3 or fewer"; within the 5-click constraint) |
+For testing Rep_id : r1 
+Password : Dave.P@3030
 
 ## Known limits of v1 ($0 budget)
 - **Texts are only logged** unless Twilio is configured, and Twilio costs money.
